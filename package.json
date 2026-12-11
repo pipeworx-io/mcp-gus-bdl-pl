@@ -1,0 +1,33 @@
+{
+  "name": "@pipeworx/mcp-gus-bdl-pl",
+  "version": "0.1.0",
+  "description": "GUS (Statistics Poland) Local Data Bank (Bank Danych Lokalnych) MCP.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./tools.json": "./tools.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "mcp-gus-bdl-pl": "bin/cli.js"
+  },
+  "files": ["bin/", "lib/", "tools.json", "server.json"],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "pipeworx", "gus-bdl-pl"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pipeworx-io/mcp-gus-bdl-pl.git"
+  },
+  "mcpName": "io.github.pipeworx-io/gus-bdl-pl",
+  "pipeworx": {
+    "mode": "gateway",
+    "slug": "gus-bdl-pl",
+    "gatewaySlug": "gus-bdl-pl",
+    "sourceHash": "v1-46cd48c2e0b294e49329d200ccf15706803ee2629d510691806213d10463cc73",
+    "sourceCommit": "abe760c740667367ada0e70692a0690f8ef79304"
+  }
+}

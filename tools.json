@@ -1,0 +1,102 @@
+[
+  {
+    "name": "gus_bdl_list_subjects",
+    "description": "Browse the topic tree of the Statistics Poland (GUS) Local Data Bank. With no parent_id returns the top-level subject areas (e.g. prices, population, labour market); with a parent_id returns its children and whether they carry variables.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "parent_id": {
+          "type": "string",
+          "description": "Parent subject id such as \"K3\" (omit for top level)."
+        }
+      }
+    }
+  },
+  {
+    "name": "gus_bdl_search_variables",
+    "description": "Search Statistics Poland (GUS) Local Data Bank variables (series) by name, optionally within one subject. Returns variable ids with their labels, finest territorial level and unit of measure; use an id with gus_bdl_get_data.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Words in the variable name (English), e.g. \"unemployment rate\"."
+        },
+        "subject_id": {
+          "type": "string",
+          "description": "Optional subject id to restrict the search."
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Results per page (1-50, default 15)."
+        },
+        "page": {
+          "type": "number",
+          "description": "Zero-based page (default 0)."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+  },
+  {
+    "name": "gus_bdl_search_units",
+    "description": "Look up Polish territorial units (voivodeships, powiats, gminas) in the GUS Local Data Bank by name and/or level. Returns unit ids to pass to gus_bdl_get_data.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unit name fragment, e.g. \"Warszawa\" (required)."
+        },
+        "level": {
+          "type": "number",
+          "description": "Unit level 0-6 (2 voivodeship, 4 powiat, 5 gmina)."
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Results (1-50, default 15)."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+  },
+  {
+    "name": "gus_bdl_get_data",
+    "description": "Get values of one Statistics Poland (GUS) Local Data Bank variable. Provide either unit_level (all units at that level, e.g. 2 for the 16 voivodeships) or unit_id (one unit), and optionally years. Returns per-unit values by year.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "variable_id": {
+          "type": "number",
+          "description": "Variable id from gus_bdl_search_variables, e.g. 72305 (population)."
+        },
+        "unit_level": {
+          "type": "number",
+          "description": "Return all units at this level (0-6). Default 2."
+        },
+        "unit_id": {
+          "type": "string",
+          "description": "Return one unit by id (12 chars), e.g. \"011200000000\". Overrides unit_level."
+        },
+        "years": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Years, e.g. [2021, 2022]. Default: latest few available."
+        },
+        "page_size": {
+          "type": "number",
+          "description": "Units per page (1-100, default 30)."
+        }
+      },
+      "required": [
+        "variable_id"
+      ]
+    }
+  }
+]
